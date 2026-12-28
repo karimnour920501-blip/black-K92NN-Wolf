@@ -1,0 +1,56 @@
+BLACKWOLF AI SCHOOL — STAGE 02 VALIDATION
+DATE: 2026-12-28T19:45:35+00:00
+
+=== FRONTEND CHECK ===
+
+> blackwolf-ai-school@3.8.3 check
+> node --check public/app.js && node tests/test_frontend_contract.cjs
+
+FRONTEND_CONTRACT: 8/8 PASS
+
+=== BACKEND INTEGRATION TESTS ===
+test_admin_route_forbidden_to_student_and_available_to_admin (test_stage02.Stage02Tests.test_admin_route_forbidden_to_student_and_available_to_admin) ... ok
+test_auth_401_password_hash_and_session_revocation (test_stage02.Stage02Tests.test_auth_401_password_hash_and_session_revocation) ... ok
+test_health_and_public_view_hide_answer_keys (test_stage02.Stage02Tests.test_health_and_public_view_hide_answer_keys) ... ok
+test_rate_limit_returns_429_and_retry_after (test_stage02.Stage02Tests.test_rate_limit_returns_429_and_retry_after) ... ok
+test_server_graded_progress_and_signed_certificate (test_stage02.Stage02Tests.test_server_graded_progress_and_signed_certificate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 14.594s
+
+OK
+
+=== PYTHON COMPILE ===
+PYTHON_COMPILE: PASS
+
+=== DIFF CHECK ===
+DIFF_CHECK: PASS
+
+=== STATUS BEFORE STAGING ===
+ M .dockerignore
+ M Dockerfile
+ M architecture.md
+ M package.json
+ M public/app.js
+ M public/index.html
+ M public/styles.css
+ M requirements.md
+ D server.js
+?? .gitignore
+?? app/
+?? artifacts/
+?? evidence/
+?? requirements.txt
+?? tests/
+
+=== TRACKED DIFF STAT BEFORE STAGING ===
+ .dockerignore     |  5 +++
+ Dockerfile        | 16 +++++----
+ architecture.md   | 11 +++++--
+ package.json      |  3 +-
+ public/app.js     | 98 ++++++++++++++++++++++++++++++++-----------------------
+ public/index.html |  8 ++---
+ public/styles.css |  2 +-
+ requirements.md   | 12 ++++---
+ server.js         | 36 --------------------
+ 9 files changed, 94 insertions(+), 97 deletions(-)

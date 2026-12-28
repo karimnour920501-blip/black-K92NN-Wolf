@@ -1,0 +1,14 @@
+const assert = require('assert');
+const fs = require('fs');
+const html = fs.readFileSync('public/index.html', 'utf8');
+const js = fs.readFileSync('public/app.js', 'utf8');
+const css = fs.readFileSync('public/styles.css', 'utf8');
+assert(html.includes('id="loginClose"') && html.includes('type="button"'), 'close button must be non-submit');
+assert(!js.includes('localStorage'), 'localStorage identity/progress must be removed');
+assert(!js.includes('.answer') && !js.includes('correct_index'), 'answer keys must not be in frontend logic');
+assert(js.includes('api(`/api/courses/${state.activeCourse.track_id}/lessons/${state.activeLesson.id}/attempts`'), 'assessment must start on server');
+assert(js.includes('/api/attempts/${attempt.attempt_id}/submit'), 'assessment must submit to server');
+assert(css.includes("button,code,pre,.track-meta,.health-row{font-family:'IBM Plex Sans Arabic'"), 'Arabic fallback missing');
+assert(css.includes('display:flex;align-items:center;gap:.65rem;text-align:right'), 'quiz option alignment missing');
+assert(js.includes("Number(count) === 1 ? 'وحدة واحدة'"), 'unit singularization missing');
+console.log('FRONTEND_CONTRACT: 8/8 PASS');

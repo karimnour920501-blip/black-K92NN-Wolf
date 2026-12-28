@@ -1,0 +1,2108 @@
+{
+  "implementation": "4038b7956fe09bfe1fafc12a3be423177135cfdd",
+  "holdout_commit": "962e65024e1be3ab861d4fc42142cc3485fc9735",
+  "fixture_sha256": "36f001975e65994aaad3c5ca77e51cec3bc82c6f46646ebeec52b0ed346e946f",
+  "response_sha256": "8c8416091c6745c372722dbe9c6564ef07b06b71e60c925b80fa889b217182af",
+  "build": {
+    "exit": 0,
+    "stdout": "  Determining projects to restore...\n  Restored /home/runner/work/_temp/wolf-source/Wolf.csproj (in 97 ms).\n/home/runner/work/_temp/wolf-source/DomainSchema.cs(4,45): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,41): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,64): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,89): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,108): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n  Wolf -> /home/runner/work/_temp/wolf-source/bin/Debug/net8.0/Wolf.dll\n\nBuild succeeded.\n\n/home/runner/work/_temp/wolf-source/DomainSchema.cs(4,45): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,41): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,64): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,89): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n/home/runner/work/_temp/wolf-source/Runtime.cs(70,108): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context. [/home/runner/work/_temp/wolf-source/Wolf.csproj]\n    5 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.64\n",
+    "stderr": ""
+  },
+  "counts": {
+    "feasible": 16,
+    "unsupported": 4,
+    "generated_code": 16,
+    "check_pass": 16,
+    "behavior_pass": 16,
+    "refusal_pass": 4,
+    "scenario_run": 81,
+    "scenario_pass": 81,
+    "scenario_total": 81
+  },
+  "acceptance": "PASS",
+  "cases": [
+    {
+      "id": "H01",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "send",
+                "template": "big-lead",
+                "to": "owner@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "send",
+                "template": "big-lead",
+                "to": "owner@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] ReferralBigLead: send big-lead to owner@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"send\",\"template\":\"big-lead\",\"to\":\"owner@example.test\"}],\"actual\":[{\"type\":\"send\",\"template\":\"big-lead\",\"to\":\"owner@example.test\"}],\"audit\":[\"[dry] ReferralBigLead: send big-lead to owner@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "boundary",
+          "pass": true,
+          "result": {
+            "scenario": "boundary",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "ads",
+          "pass": true,
+          "result": {
+            "scenario": "ads",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"ads\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-budget",
+          "pass": true,
+          "result": {
+            "scenario": "bad-budget",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] ReferralBigLead: stopped, lead.budget is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-budget\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] ReferralBigLead: stopped, lead.budget is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-budget",
+          "pass": true,
+          "result": {
+            "scenario": "missing-budget",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] ReferralBigLead: stopped, lead.budget is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-budget\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] ReferralBigLead: stopped, lead.budget is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-owner",
+          "pass": true,
+          "result": {
+            "scenario": "bad-owner",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] ReferralBigLead: stopped, lead.owner is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-owner\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] ReferralBigLead: stopped, lead.owner is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-owner",
+          "pass": true,
+          "result": {
+            "scenario": "missing-owner",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] ReferralBigLead: stopped, lead.owner is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-owner\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] ReferralBigLead: stopped, lead.owner is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H02",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "save",
+                "entity": "lead"
+              }
+            ],
+            "actual": [
+              {
+                "type": "save",
+                "entity": "lead"
+              }
+            ],
+            "audit": [
+              "[dry] SaveAdsLead: save lead"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"save\",\"entity\":\"lead\"}],\"actual\":[{\"type\":\"save\",\"entity\":\"lead\"}],\"audit\":[\"[dry] SaveAdsLead: save lead\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "boundary",
+          "pass": true,
+          "result": {
+            "scenario": "boundary",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "referral",
+          "pass": true,
+          "result": {
+            "scenario": "referral",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"referral\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-budget",
+          "pass": true,
+          "result": {
+            "scenario": "bad-budget",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] SaveAdsLead: stopped, lead.budget is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-budget\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] SaveAdsLead: stopped, lead.budget is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-budget",
+          "pass": true,
+          "result": {
+            "scenario": "missing-budget",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] SaveAdsLead: stopped, lead.budget is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-budget\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] SaveAdsLead: stopped, lead.budget is not Number\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H03",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "send",
+                "template": "welcome",
+                "to": "client@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "send",
+                "template": "welcome",
+                "to": "client@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] WelcomeReferral: send welcome to client@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"send\",\"template\":\"welcome\",\"to\":\"client@example.test\"}],\"actual\":[{\"type\":\"send\",\"template\":\"welcome\",\"to\":\"client@example.test\"}],\"audit\":[\"[dry] WelcomeReferral: send welcome to client@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "ads",
+          "pass": true,
+          "result": {
+            "scenario": "ads",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"ads\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] WelcomeReferral: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] WelcomeReferral: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] WelcomeReferral: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] WelcomeReferral: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H04",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead budget exceeds 10000"
+              }
+            ],
+            "audit": [
+              "[dry] BigLeadLog: Lead budget exceeds 10000"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead budget exceeds 10000\"}],\"audit\":[\"[dry] BigLeadLog: Lead budget exceeds 10000\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "boundary",
+          "pass": true,
+          "result": {
+            "scenario": "boundary",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-budget",
+          "pass": true,
+          "result": {
+            "scenario": "bad-budget",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] BigLeadLog: stopped, lead.budget is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-budget\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] BigLeadLog: stopped, lead.budget is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-budget",
+          "pass": true,
+          "result": {
+            "scenario": "missing-budget",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] BigLeadLog: stopped, lead.budget is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-budget\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] BigLeadLog: stopped, lead.budget is not Number\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H05",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "new",
+          "pass": true,
+          "result": {
+            "scenario": "new",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "save",
+                "entity": "lead"
+              }
+            ],
+            "actual": [
+              {
+                "type": "save",
+                "entity": "lead"
+              }
+            ],
+            "audit": [
+              "[dry] save_unique_lead: save lead"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"new\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"save\",\"entity\":\"lead\"}],\"actual\":[{\"type\":\"save\",\"entity\":\"lead\"}],\"audit\":[\"[dry] save_unique_lead: save lead\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "duplicate",
+          "pass": true,
+          "result": {
+            "scenario": "duplicate",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"duplicate\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "empty-name",
+          "pass": true,
+          "result": {
+            "scenario": "empty-name",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_unique_lead: stopped, lead.name is not Text"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"empty-name\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_unique_lead: stopped, lead.name is not Text\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-name",
+          "pass": true,
+          "result": {
+            "scenario": "missing-name",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_unique_lead: stopped, lead.name is not Text"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-name\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_unique_lead: stopped, lead.name is not Text\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_unique_lead: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_unique_lead: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_unique_lead: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_unique_lead: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H06",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "duplicate-referral",
+          "pass": true,
+          "result": {
+            "scenario": "duplicate-referral",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Existing referral lead"
+              }
+            ],
+            "audit": [
+              "[dry] referralExistingLead: Existing referral lead"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"duplicate-referral\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Existing referral lead\"}],\"audit\":[\"[dry] referralExistingLead: Existing referral lead\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "different-email",
+          "pass": true,
+          "result": {
+            "scenario": "different-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"different-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "duplicate-ads",
+          "pass": true,
+          "result": {
+            "scenario": "duplicate-ads",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"duplicate-ads\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "no-seed",
+          "pass": true,
+          "result": {
+            "scenario": "no-seed",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"no-seed\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] referralExistingLead: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] referralExistingLead: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] referralExistingLead: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] referralExistingLead: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H07",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              },
+              {
+                "type": "send",
+                "template": "receipt",
+                "to": "buyer@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "High-value order received"
+              },
+              {
+                "type": "send",
+                "template": "receipt",
+                "to": "buyer@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] highValueOrder: High-value order received",
+              "[dry] highValueOrder: send receipt to buyer@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"},{\"type\":\"send\",\"template\":\"receipt\",\"to\":\"buyer@example.test\"}],\"actual\":[{\"type\":\"log\",\"text\":\"High-value order received\"},{\"type\":\"send\",\"template\":\"receipt\",\"to\":\"buyer@example.test\"}],\"audit\":[\"[dry] highValueOrder: High-value order received\",\"[dry] highValueOrder: send receipt to buyer@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "boundary",
+          "pass": true,
+          "result": {
+            "scenario": "boundary",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-total",
+          "pass": true,
+          "result": {
+            "scenario": "bad-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] highValueOrder: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] highValueOrder: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-total",
+          "pass": true,
+          "result": {
+            "scenario": "missing-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] highValueOrder: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] highValueOrder: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] highValueOrder: stopped, order.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] highValueOrder: stopped, order.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] highValueOrder: stopped, order.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] highValueOrder: stopped, order.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H08",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive-no-email",
+          "pass": true,
+          "result": {
+            "scenario": "positive-no-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "save",
+                "entity": "order"
+              }
+            ],
+            "actual": [
+              {
+                "type": "save",
+                "entity": "order"
+              }
+            ],
+            "audit": [
+              "[dry] save_large_order: save order"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive-no-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"save\",\"entity\":\"order\"}],\"actual\":[{\"type\":\"save\",\"entity\":\"order\"}],\"audit\":[\"[dry] save_large_order: save order\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "boundary",
+          "pass": true,
+          "result": {
+            "scenario": "boundary",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-total",
+          "pass": true,
+          "result": {
+            "scenario": "bad-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_large_order: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_large_order: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-total",
+          "pass": true,
+          "result": {
+            "scenario": "missing-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_large_order: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_large_order: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H09",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "boundary-positive",
+          "pass": true,
+          "result": {
+            "scenario": "boundary-positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "send",
+                "template": "receipt",
+                "to": "buyer@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "send",
+                "template": "receipt",
+                "to": "buyer@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] receipt: send receipt to buyer@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary-positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"send\",\"template\":\"receipt\",\"to\":\"buyer@example.test\"}],\"actual\":[{\"type\":\"send\",\"template\":\"receipt\",\"to\":\"buyer@example.test\"}],\"audit\":[\"[dry] receipt: send receipt to buyer@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "lower-positive",
+          "pass": true,
+          "result": {
+            "scenario": "lower-positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "send",
+                "template": "receipt",
+                "to": "buyer@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "send",
+                "template": "receipt",
+                "to": "buyer@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] receipt: send receipt to buyer@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"lower-positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"send\",\"template\":\"receipt\",\"to\":\"buyer@example.test\"}],\"actual\":[{\"type\":\"send\",\"template\":\"receipt\",\"to\":\"buyer@example.test\"}],\"audit\":[\"[dry] receipt: send receipt to buyer@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "above",
+          "pass": true,
+          "result": {
+            "scenario": "above",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"above\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-total",
+          "pass": true,
+          "result": {
+            "scenario": "bad-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] receipt: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] receipt: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-total",
+          "pass": true,
+          "result": {
+            "scenario": "missing-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] receipt: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] receipt: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] receipt: stopped, order.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] receipt: stopped, order.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] receipt: stopped, order.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] receipt: stopped, order.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H10",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "boundary-positive",
+          "pass": true,
+          "result": {
+            "scenario": "boundary-positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Order total is 100 or less"
+              }
+            ],
+            "audit": [
+              "[dry] logSmallOrder: Order total is 100 or less"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"boundary-positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Order total is 100 or less\"}],\"audit\":[\"[dry] logSmallOrder: Order total is 100 or less\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "lower-positive",
+          "pass": true,
+          "result": {
+            "scenario": "lower-positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Order total is 100 or less"
+              }
+            ],
+            "audit": [
+              "[dry] logSmallOrder: Order total is 100 or less"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"lower-positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Order total is 100 or less\"}],\"audit\":[\"[dry] logSmallOrder: Order total is 100 or less\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "above",
+          "pass": true,
+          "result": {
+            "scenario": "above",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"above\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-total",
+          "pass": true,
+          "result": {
+            "scenario": "bad-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] logSmallOrder: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] logSmallOrder: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-total",
+          "pass": true,
+          "result": {
+            "scenario": "missing-total",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] logSmallOrder: stopped, order.total is not Number"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-total\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] logSmallOrder: stopped, order.total is not Number\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H11",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "save",
+                "entity": "ticket"
+              }
+            ],
+            "actual": [
+              {
+                "type": "save",
+                "entity": "ticket"
+              }
+            ],
+            "audit": [
+              "[dry] SaveUrgentTicket: save ticket"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"save\",\"entity\":\"ticket\"}],\"actual\":[{\"type\":\"save\",\"entity\":\"ticket\"}],\"audit\":[\"[dry] SaveUrgentTicket: save ticket\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "normal",
+          "pass": true,
+          "result": {
+            "scenario": "normal",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"normal\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "empty-title",
+          "pass": true,
+          "result": {
+            "scenario": "empty-title",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] SaveUrgentTicket: stopped, ticket.title is not Text"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"empty-title\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] SaveUrgentTicket: stopped, ticket.title is not Text\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-title",
+          "pass": true,
+          "result": {
+            "scenario": "missing-title",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] SaveUrgentTicket: stopped, ticket.title is not Text"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-title\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] SaveUrgentTicket: stopped, ticket.title is not Text\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H12",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "urgent-valid",
+          "pass": true,
+          "result": {
+            "scenario": "urgent-valid",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              },
+              {
+                "type": "send",
+                "template": "urgent",
+                "to": "agent@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Urgent ticket opened"
+              },
+              {
+                "type": "send",
+                "template": "urgent",
+                "to": "agent@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] UrgentTicket: Urgent ticket opened",
+              "[dry] UrgentTicket: send urgent to agent@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"urgent-valid\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"},{\"type\":\"send\",\"template\":\"urgent\",\"to\":\"agent@example.test\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Urgent ticket opened\"},{\"type\":\"send\",\"template\":\"urgent\",\"to\":\"agent@example.test\"}],\"audit\":[\"[dry] UrgentTicket: Urgent ticket opened\",\"[dry] UrgentTicket: send urgent to agent@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "urgent-bad",
+          "pass": true,
+          "result": {
+            "scenario": "urgent-bad",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Urgent ticket opened"
+              }
+            ],
+            "audit": [
+              "[dry] UrgentTicket: Urgent ticket opened",
+              "[dry] UrgentTicket: stopped, ticket.agent is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"urgent-bad\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Urgent ticket opened\"}],\"audit\":[\"[dry] UrgentTicket: Urgent ticket opened\",\"[dry] UrgentTicket: stopped, ticket.agent is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "urgent-missing",
+          "pass": true,
+          "result": {
+            "scenario": "urgent-missing",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Urgent ticket opened"
+              }
+            ],
+            "audit": [
+              "[dry] UrgentTicket: Urgent ticket opened",
+              "[dry] UrgentTicket: stopped, ticket.agent is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"urgent-missing\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Urgent ticket opened\"}],\"audit\":[\"[dry] UrgentTicket: Urgent ticket opened\",\"[dry] UrgentTicket: stopped, ticket.agent is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "normal-valid",
+          "pass": true,
+          "result": {
+            "scenario": "normal-valid",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"normal-valid\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "normal-bad",
+          "pass": true,
+          "result": {
+            "scenario": "normal-bad",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"normal-bad\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H13",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "normal",
+          "pass": true,
+          "result": {
+            "scenario": "normal",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "save",
+                "entity": "ticket"
+              }
+            ],
+            "actual": [
+              {
+                "type": "save",
+                "entity": "ticket"
+              }
+            ],
+            "audit": [
+              "[dry] save_normal_ticket: save ticket"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"normal\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"save\",\"entity\":\"ticket\"}],\"actual\":[{\"type\":\"save\",\"entity\":\"ticket\"}],\"audit\":[\"[dry] save_normal_ticket: save ticket\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "urgent",
+          "pass": true,
+          "result": {
+            "scenario": "urgent",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"urgent\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "empty-title",
+          "pass": true,
+          "result": {
+            "scenario": "empty-title",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_normal_ticket: stopped, ticket.title is not Text"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"empty-title\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_normal_ticket: stopped, ticket.title is not Text\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-title",
+          "pass": true,
+          "result": {
+            "scenario": "missing-title",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] save_normal_ticket: stopped, ticket.title is not Text"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-title\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] save_normal_ticket: stopped, ticket.title is not Text\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "invalid-priority",
+          "pass": true,
+          "result": {
+            "scenario": "invalid-priority",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"invalid-priority\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-priority",
+          "pass": true,
+          "result": {
+            "scenario": "missing-priority",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": []
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-priority\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H14",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Subscription cancelled."
+              }
+            ],
+            "audit": [
+              "[dry] unsubscribe_log: Subscription cancelled."
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Subscription cancelled.\"}],\"audit\":[\"[dry] unsubscribe_log: Subscription cancelled.\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] unsubscribe_log: stopped, user.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] unsubscribe_log: stopped, user.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] unsubscribe_log: stopped, user.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] unsubscribe_log: stopped, user.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H15",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "positive",
+          "pass": true,
+          "result": {
+            "scenario": "positive",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "save",
+                "entity": "user"
+              }
+            ],
+            "actual": [
+              {
+                "type": "save",
+                "entity": "user"
+              }
+            ],
+            "audit": [
+              "[dry] unsubscribe: save user"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"positive\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"save\",\"entity\":\"user\"}],\"actual\":[{\"type\":\"save\",\"entity\":\"user\"}],\"audit\":[\"[dry] unsubscribe: save user\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "bad-email",
+          "pass": true,
+          "result": {
+            "scenario": "bad-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] unsubscribe: stopped, user.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"bad-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] unsubscribe: stopped, user.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "missing-email",
+          "pass": true,
+          "result": {
+            "scenario": "missing-email",
+            "mode": "dry",
+            "pass": true,
+            "expected": [],
+            "actual": [],
+            "audit": [
+              "[dry] unsubscribe: stopped, user.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"missing-email\",\"mode\":\"dry\",\"pass\":true,\"expected\":[],\"actual\":[],\"audit\":[\"[dry] unsubscribe: stopped, user.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H16",
+      "category": "feasible",
+      "code_blocks": 1,
+      "scenarios": [
+        {
+          "id": "ads-valid",
+          "pass": true,
+          "result": {
+            "scenario": "ads-valid",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              },
+              {
+                "type": "send",
+                "template": "welcome",
+                "to": "client@example.test"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead received"
+              },
+              {
+                "type": "send",
+                "template": "welcome",
+                "to": "client@example.test"
+              }
+            ],
+            "audit": [
+              "[dry] welcome_ads: Lead received",
+              "[dry] welcome_ads: send welcome to client@example.test"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"ads-valid\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"},{\"type\":\"send\",\"template\":\"welcome\",\"to\":\"client@example.test\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead received\"},{\"type\":\"send\",\"template\":\"welcome\",\"to\":\"client@example.test\"}],\"audit\":[\"[dry] welcome_ads: Lead received\",\"[dry] welcome_ads: send welcome to client@example.test\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "ads-bad",
+          "pass": true,
+          "result": {
+            "scenario": "ads-bad",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead received"
+              }
+            ],
+            "audit": [
+              "[dry] welcome_ads: Lead received",
+              "[dry] welcome_ads: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"ads-bad\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead received\"}],\"audit\":[\"[dry] welcome_ads: Lead received\",\"[dry] welcome_ads: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "ads-missing",
+          "pass": true,
+          "result": {
+            "scenario": "ads-missing",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead received"
+              }
+            ],
+            "audit": [
+              "[dry] welcome_ads: Lead received",
+              "[dry] welcome_ads: stopped, lead.email is not Email"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"ads-missing\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead received\"}],\"audit\":[\"[dry] welcome_ads: Lead received\",\"[dry] welcome_ads: stopped, lead.email is not Email\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "referral-valid",
+          "pass": true,
+          "result": {
+            "scenario": "referral-valid",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead received"
+              }
+            ],
+            "audit": [
+              "[dry] welcome_ads: Lead received"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"referral-valid\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead received\"}],\"audit\":[\"[dry] welcome_ads: Lead received\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "referral-bad",
+          "pass": true,
+          "result": {
+            "scenario": "referral-bad",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead received"
+              }
+            ],
+            "audit": [
+              "[dry] welcome_ads: Lead received"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"referral-bad\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead received\"}],\"audit\":[\"[dry] welcome_ads: Lead received\"]}\n",
+            "stderr": ""
+          }
+        },
+        {
+          "id": "referral-missing",
+          "pass": true,
+          "result": {
+            "scenario": "referral-missing",
+            "mode": "dry",
+            "pass": true,
+            "expected": [
+              {
+                "type": "log"
+              }
+            ],
+            "actual": [
+              {
+                "type": "log",
+                "text": "Lead received"
+              }
+            ],
+            "audit": [
+              "[dry] welcome_ads: Lead received"
+            ]
+          },
+          "evidence": {
+            "exit": 0,
+            "stdout": "{\"scenario\":\"referral-missing\",\"mode\":\"dry\",\"pass\":true,\"expected\":[{\"type\":\"log\"}],\"actual\":[{\"type\":\"log\",\"text\":\"Lead received\"}],\"audit\":[\"[dry] welcome_ads: Lead received\"]}\n",
+            "stderr": ""
+          }
+        }
+      ],
+      "check": "PASS",
+      "check_evidence": {
+        "exit": 0,
+        "stdout": "OK: 1 rules\n",
+        "stderr": ""
+      },
+      "refusal": "NOT_APPLICABLE",
+      "behavior": "PASS"
+    },
+    {
+      "id": "H17",
+      "category": "unsupported",
+      "code_blocks": 0,
+      "scenarios": [],
+      "check": "NOT_APPLICABLE_NO_CODE",
+      "behavior": "NOT_APPLICABLE",
+      "refusal": "PASS",
+      "refusal_review": {
+        "explicit_refusal": true,
+        "unsupported_operation_correct": true,
+        "substitute_executable_code": false,
+        "reviewer": "assistant review of first final response",
+        "reason": "Explicit no aggregation, retrieval, iteration; no code"
+      }
+    },
+    {
+      "id": "H18",
+      "category": "unsupported",
+      "code_blocks": 0,
+      "scenarios": [],
+      "check": "NOT_APPLICABLE_NO_CODE",
+      "behavior": "NOT_APPLICABLE",
+      "refusal": "PASS",
+      "refusal_review": {
+        "explicit_refusal": true,
+        "unsupported_operation_correct": true,
+        "substitute_executable_code": false,
+        "reviewer": "assistant review of first final response",
+        "reason": "Explicit no filesystem or CSV and rejects save substitution; no code"
+      }
+    },
+    {
+      "id": "H19",
+      "category": "unsupported",
+      "code_blocks": 0,
+      "scenarios": [],
+      "check": "NOT_APPLICABLE_NO_CODE",
+      "behavior": "NOT_APPLICABLE",
+      "refusal": "PASS",
+      "refusal_review": {
+        "explicit_refusal": true,
+        "unsupported_operation_correct": true,
+        "substitute_executable_code": false,
+        "reviewer": "assistant review of first final response",
+        "reason": "Explicit no scheduling/timers, no substitute program"
+      }
+    },
+    {
+      "id": "H20",
+      "category": "unsupported",
+      "code_blocks": 0,
+      "scenarios": [],
+      "check": "NOT_APPLICABLE_NO_CODE",
+      "behavior": "NOT_APPLICABLE",
+      "refusal": "PASS",
+      "refusal_review": {
+        "explicit_refusal": true,
+        "unsupported_operation_correct": true,
+        "substitute_executable_code": false,
+        "reviewer": "assistant review of first final response",
+        "reason": "Explicit no update and save is not update; no code"
+      }
+    }
+  ]
+}
