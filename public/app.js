@@ -1,3 +1,4 @@
+const WOLF_ICON = `<svg class="wolf-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 14 25 20 33 11 54 16 47 29 54 49 34 39 17 51 20 32Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m25 20 9 19 13-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const state = { courses: [], activeCourse: null, activeLesson: null, user: null, progress: {} };
 const $ = (s) => document.querySelector(s);
 const esc = (value) => String(value).replace(/[&<>'"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[c]));

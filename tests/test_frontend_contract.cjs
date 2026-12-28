@@ -9,6 +9,13 @@ assert(!js.includes('.answer') && !js.includes('correct_index'), 'answer keys mu
 assert(js.includes('api(`/api/courses/${state.activeCourse.track_id}/lessons/${state.activeLesson.id}/attempts`'), 'assessment must start on server');
 assert(js.includes('/api/attempts/${attempt.attempt_id}/submit'), 'assessment must submit to server');
 assert(css.includes("button,code,pre,.track-meta,.health-row{font-family:'IBM Plex Sans Arabic'"), 'Arabic fallback missing');
+assert(css.includes(".lesson-code{background") && css.includes("font:12px/1.8 'IBM Plex Sans Arabic'"), 'lesson code Arabic fallback missing');
+assert(css.includes(".student-chip,.status-pill{font:10px 'IBM Plex Sans Arabic'"), 'student chip Arabic fallback missing');
 assert(css.includes('display:flex;align-items:center;gap:.65rem;text-align:right'), 'quiz option alignment missing');
 assert(js.includes("Number(count) === 1 ? 'وحدة واحدة'"), 'unit singularization missing');
-console.log('FRONTEND_CONTRACT: 8/8 PASS');
+assert(!html.includes('⌁') && !js.includes('⌁'), 'legacy U+2301 glyph must be removed');
+assert((html.match(/<svg class="wolf-mark"/g) || []).length >= 3 && js.includes('const WOLF_ICON'), 'inline wolf SVG missing');
+assert(html.includes('<title>BLACKWOLF AI SCHOOL | تعلم البرمجة والأمن السيبراني</title>'), 'SEO title missing');
+assert(html.includes('name="keywords"') && html.includes('property="og:title"') && html.includes('property="og:description"'), 'SEO metadata incomplete');
+assert(html.includes('ابنِ قدرتك. <br /> <em>') && html.includes('المعرفة ليست <br /> <span>'), 'heading spacing missing');
+console.log('FRONTEND_CONTRACT: 14/14 PASS');
