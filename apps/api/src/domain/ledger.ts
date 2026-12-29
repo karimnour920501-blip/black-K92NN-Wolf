@@ -45,7 +45,7 @@ export interface LedgerTransactionStore {
 const CURRENCY = /^[A-Z]{3}$/;
 const MAX_SKEW_SECONDS = 300;
 export const IDEMPOTENCY_TTL_SECONDS = 60;
-export const REPLAY_GUARD_TTL_SECONDS = MAX_SKEW_SECONDS + 30;
+export const REPLAY_GUARD_TTL_SECONDS = MAX_SKEW_SECONDS * 2 + 60;
 
 export function canonicalCommand(command: TransactionCommand): string {
   return JSON.stringify({

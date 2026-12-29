@@ -7,7 +7,7 @@
 - `schema.sql` ينشئ PostgreSQL ledger برجلين أو أكثر، مع منع العملات غير القياسية.
 - `postTransaction` يتحقق من توازن debit/credit ويكتب المعاملة والرجلين في معاملة واحدة.
 - HMAC Anti-Replay يربط التوقيع بالـ timestamp والـ nonce والـ raw body، مع نافذة زمنية ±300 ثانية.
-- `replay_guards` يمنع إعادة استخدام `(actor, auth key, nonce)` لمدة 330 ثانية، أي أطول من نافذة HMAC البالغة 300 ثانية. حارس idempotency دائم ويرفض نفس المفتاح مع body مختلف حتى بعد إعادة التشغيل.
+- `replay_guards` يمنع إعادة استخدام `(actor, auth key, nonce)` لمدة 660 ثانية، لتغطية كامل نافذة HMAC المستقبلية والماضية البالغة 600 ثانية مع هامش 60 ثانية. حارس idempotency دائم ويرفض نفس المفتاح مع body مختلف حتى بعد إعادة التشغيل.
 - PostgreSQL يستخدم `SERIALIZABLE` وإعادة محاولة محدودة ثلاث مرات لأخطاء `40001` و`40P01` فقط.
 - مسار HTTP لا يقبل `parsed.legs` أو `currency` إلا بعد تحقق صارم، ولا يحوّل مبالغ `number` إلى floating point؛ المبلغ integer decimal أو `bigint`.
 
@@ -17,7 +17,7 @@
 
 **Connection pool:** كل طلب PostgreSQL يحصل على client من `Pool` ثم ينفذ `COMMIT` أو `ROLLBACK` ويستدعي `release()` داخل `finally`. لا توجد اتصالات طويلة العمر داخل repository، ويجب ضبط `idleTimeoutMillis` و`connectionTimeoutMillis` في مستهلك الإنتاج حسب بيئته.
 
-**HMAC / replay / idempotency:** لا توجد فجوة 60s مقابل ±300s: nonce مخزن في PostgreSQL لمدة 330 ثانية، بينما `actor_id + idempotency_key` فريد ودائم ولا يُحذف من مسار posting. تنظيف replay المنتهي لا يلمس سجل idempotency أو المعاملة المالية.
+**HMAC / replay / idempotency:** لا توجد فجوة بين ±300s وTTL: nonce مخزن في PostgreSQL لمدة 660 ثانية، بينما `actor_id + idempotency_key` فريد ودائم ولا يُحذف من مسار posting. تنظيف replay المنتهي لا يلمس سجل idempotency أو المعاملة المالية.
 
 **Database invariants:** PostgreSQL يفرض إيجابية `BIGINT`، اتجاه الرجل، تطابق العملة، وعدد الرجلين وتوازن مجموع debit/credit عبر deferred constraint trigger داخل نفس المعاملة.
 
