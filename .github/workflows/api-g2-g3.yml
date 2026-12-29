@@ -5,6 +5,7 @@ on:
     paths:
       - 'apps/api/**'
       - '.github/workflows/api-g2-g3.yml'
+  workflow_dispatch:
 
 jobs:
   api:

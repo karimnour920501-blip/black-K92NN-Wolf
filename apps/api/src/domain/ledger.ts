@@ -44,7 +44,6 @@ export interface LedgerTransactionStore {
 
 const CURRENCY = /^[A-Z]{3}$/;
 const MAX_SKEW_SECONDS = 300;
-export const IDEMPOTENCY_TTL_SECONDS = 60;
 export const REPLAY_GUARD_TTL_SECONDS = MAX_SKEW_SECONDS * 2 + 60;
 
 export function canonicalCommand(command: TransactionCommand): string {
@@ -76,6 +75,9 @@ export function validateCommand(command: TransactionCommand): void {
 }
 
 export function verifyHmac(proof: ReplayProof, rawBody: string, secret: string, now = Date.now()): void {
+  if (!Number.isSafeInteger(proof.timestamp)) throw new Error('AUTH_TIMESTAMP_INVALID');
+  if (!/^[A-Za-z0-9_-]{16,256}$/.test(proof.nonce)) throw new Error('AUTH_NONCE_INVALID');
+  if (!/^[0-9a-f]{64}$/i.test(proof.signature)) throw new Error('AUTH_SIGNATURE_INVALID');
   const age = Math.abs(Math.floor(now / 1000) - proof.timestamp);
   if (age > MAX_SKEW_SECONDS) throw new Error('AUTH_TIMESTAMP_OUT_OF_RANGE');
   const message = `${proof.timestamp}.${proof.nonce}.${rawBody}`;
